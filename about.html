@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>고지</title>
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <!-- 공용 헤더: common.js가 채웁니다 -->
+  <header id="site-header"></header>
+
+  <main>
+    <h1>고지</h1>
+
+    <section>
+      <h2>출처와 라이선스</h2>
+      <p>공중화장실 목록, 주소, 개방시간 등 시설 정보는 행정안전부 <strong>공중화장실정보 조회서비스</strong>(<code>https://apis.data.go.kr/1741000/public_restroom_info_v2</code>, 공공데이터포털) 오픈 API에서 가져옵니다.</p>
+      <ul>
+        <li>지도 타일은 <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> 및 <code>Leaflet</code> 라이브러리를 사용해 표시합니다.</li>
+        <li>API 응답에 좌표가 없는 경우, 주소 기준 위치 표시를 위해 <a href="https://nominatim.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap Nominatim</a> 지오코딩 API를 호출할 수 있습니다.</li>
+        <li>제공기관 및 데이터 이용 조건·라이선스는 공공데이터포털 해당 API 상세페이지와 <code>README.md</code> 안내를 따릅니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>키 관리 방법</h2>
+      <ul>
+        <li>공공데이터포털 일반 인증키는 <code>keys.js</code>(<code>API_KEYS.PUBLIC_DATA_KEY</code>)에 작성해 사용합니다. 브라우저에서 직접 호출하는 프론트엔드 구조 특성상 배포 환경에 키가 노출될 수 있습니다.</li>
+        <li>따라서 실습·교육용 인증키만 사용하고, 결제 수단이 연결된 키나 비밀번호·개인 토큰 등은 넣지 않으며, 실습 종료 후 재발급 또는 폐기를 권장합니다.</li>
+        <li>실서비스 운영 시에는 인증키를 클라이언트 코드에 두지 않고 서버(백엔드 또는 서버리스 프록시)에서 관리해 호출해야 합니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>입력값의 행방</h2>
+      <ul>
+        <li>페이지 접속 및 <code>다음 페이지 더불러오기</code> 클릭 시 <code>serviceKey</code>, <code>pageNo</code>, <code>numOfRows</code>, <code>type</code> 파라미터가 공공데이터포털 공중화장실 API 엔드포인트(<code>/info_v2</code>)로 전송됩니다.</li>
+        <li>검색창에 입력한 검색어(화장실명, 주소, 개방시간 등)는 외부 서버로 전송되지 않고, 이미 불러온 공중화장실 목록을 브라우저 메모리에서 필터링하는 데 사용됩니다.</li>
+        <li>지도 마커 표시를 위해 주소를 좌표로 변환할 때는 해당 항목의 주소 문자열이 <code>Nominatim</code> 검색 요청 파라미터로 전달됩니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>저장값 지우는 법</h2>
+      <ul>
+        <li>이 공중화장실 검색 앱은 <code>localStorage</code>나 쿠키에 별도의 영구 사용자 데이터를 저장하지 않으며, 조회된 목록과 지오코딩 결과는 현재 페이지 세션(메모리)에만 유지됩니다.</li>
+        <li>새로고침하거나 탭을 닫으면 메모리상의 검색 및 조회 상태가 초기화되며, 브라우저 캐시/사이트 데이터는 개발자 도구(<code>F12</code>) 또는 브라우저 설정에서 삭제할 수 있습니다.</li>
+        <li>다른 페이지나 동료 모듈에서 추가 저장소를 사용하는 경우 해당 폴더의 <code>README.md</code>를 확인해 삭제 방법을 따릅니다.</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- 공용 푸터: common.js가 채웁니다 -->
+  <footer id="site-footer"></footer>
+
+  <script src="config.js"></script>
+  <script src="keys.js"></script>
+  <script src="sample.js"></script>
+  <script src="common.js"></script>
+</body>
+</html>

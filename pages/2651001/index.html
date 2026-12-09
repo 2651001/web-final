@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>공중화장실 지도 검색</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>공중화장실 정보 조회</h1>
+    <p class="subtitle">화장실명, 주소, 개방시간으로 검색하고 목록을 클릭해 지도에서 위치를 확인하세요.</p>
+  </header>
+
+  <section class="search-bar">
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="검색어 입력 (예: 대전, 유성구, 공원, 역, 개방시간)"
+      autocomplete="off"
+    />
+    <button type="button" id="searchBtn">검색</button>
+    <button type="button" id="resetBtn" class="secondary">전체보기</button>
+    <button type="button" id="moreBtn" class="secondary">다음 페이지 더불러오기</button>
+  </section>
+
+  <div id="statusMessage" class="status-message">데이터를 불러오는 중입니다...</div>
+
+  <main class="layout">
+    <div id="map" class="map"></div>
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span>검색 결과</span>
+        <span id="resultCount">0건</span>
+      </div>
+      <ul id="resultList" class="result-list"></ul>
+    </aside>
+  </main>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+  <script src="./keys.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

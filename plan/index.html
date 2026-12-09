@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!--
+  기말 프로젝트 기획서 : web-final/plan/index.html
+-->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>기획서 : 공용 화장실</title>
+  <style>
+    :root { --deep: #1f3a68; --line: #364866; --head: #e8eef7; --bg: #f4f6fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px 28px 40px; background: var(--bg); color: #222; font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: 17px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+    header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; border-bottom: 3px solid var(--deep); padding-bottom: 8px; margin-bottom: 16px; }
+    header h1 { font-size: 28px; margin: 0; color: var(--deep); }
+    header p { margin: 0; color: #555; overflow-wrap: anywhere; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+    section { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px 14px; min-width: 0; }
+    section.wide { grid-column: 1 / -1; }
+    h2 { font-size: 20px; margin: 0 0 8px; color: var(--deep); }
+    ul { margin: 0; padding-left: 22px; }
+    p { margin: 4px 0; }
+    .tbl { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 16px; }
+    th, td { border: 1px solid #c9d2e0; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: var(--head); white-space: nowrap; }
+    code { font-family: Consolas, "D2Coding", monospace; font-size: 15px; overflow-wrap: anywhere; }
+    figure { margin: 0; }
+    figure + figure { margin-top: 12px; }
+    figcaption { font-size: 15px; color: #555; margin-top: 4px; }
+    /* 주소창 모양 틀 : 주소 줄 + 캡처 그림 */
+    .shot { border: 1px solid #b8c2d2; border-radius: 6px; overflow: hidden; background: #fff; }
+    .shot .bar { background: #e9ecf1; padding: 4px 10px; font-family: Consolas, monospace; font-size: 14px; color: #333; overflow-wrap: anywhere; }
+    /* 그림 : 파일이 아직 없으면 빗금 상자로 보임 */
+    figure img { display: block; width: 100%; height: auto; min-height: 140px; max-height: 520px; object-fit: contain; background: repeating-linear-gradient(135deg, #fff 0 10px, #eef1f6 10px 20px); }
+    .sk { display: flex; gap: 12px; }
+    .sk figure { flex: 1; min-width: 0; margin-top: 0; }
+    #todo-left { display: none; background: #fff4cc; border: 2px solid #b38f00; border-radius: 8px; padding: 6px 14px; margin-bottom: 14px; color: #5c4700; font-weight: 700; }
+    @media (max-width: 760px) {
+      body { padding: 14px 14px 30px; }
+      .grid { grid-template-columns: 1fr; }
+      .sk { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <p id="todo-left"></p>
+
+  <header>
+    <h1>기말 프로젝트 기획서</h1>
+    <p>공용 화장실 / https://2651001.github.io/web-final/plan/</p>
+  </header>
+
+  <div class="grid">
+    <section id="s1">
+      <h2>1. 이름, GitHub 아이디, 사이트 이름</h2>
+      <ul>
+        <li>이름 : 강동현</li>
+        <li>GitHub 아이디 : 2651001</li>
+        <li>사이트 이름 : 공용 화장실</li>
+      </ul>
+    </section>
+
+    <section id="s2">
+      <h2>2. 누구를 위한 사이트와 영화 사이트 계획</h2>
+      <p><b>한 줄</b> : 같이 영화를 보거나 이동할 때 상영작과 주변 공영자전거 현황을 함께 확인할 수 있는 사이트</p>
+      <ul>
+        <li>보드 : TMDB 실시간 상영 중 영화 목록, 평점 배지, 검색(Enter 재요청), 정렬, 영화 id 기준 찜 및 찜 모두 지우기</li>
+        <li>박스오피스 : KOBIS 일별 박스오피스 순위 10편, 관객 수, TMDB 연도 대조 포스터 매칭</li>
+        <li>상세 : 포스터, 개봉일, 평점, 줄거리와 함께 목록에 없던 장르, 상영 시간(런타임) 정보 표시</li>
+      </ul>
+    </section>
+
+    <section id="s3" class="wide">
+      <h2>3. 플러스원 페이지 : 전국 공영자전거 실시간 정보</h2>
+      <p>전국 공영자전거 실시간 현황을 조회해 이동이나 나들이 동선을 파악할 수 있는 플러스원 페이지입니다.</p>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr><th scope="col">API</th><th scope="col">제공기관</th><th scope="col">대표 요청 주소</th><th scope="col">키 이름</th><th scope="col">키 발급 상태</th></tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td>[개발계정]행정안전부 한국지역정보개발원_(전국 통합데이터) 전국 공영자전거 실시간 정보</td>
+            <td>행정안전부 한국지역정보개발원(공공데이터포털)</td>
+            <td><code>KEY</code></td>
+            <td><code>BIKE_KEY</code></td>
+            <td>받음</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s4">
+      <h2>4. 주소창 호출 결과</h2>
+      <figure>
+        <div class="shot">
+          <div class="bar">https://apis.data.go.kr/B551982/pbdo_v2?serviceKey=KEY</div>
+          <img src="call.png" alt="주소창 호출 결과">
+        </div>
+        <figcaption>call.png : 전국 공영자전거 실시간 정보 API 호출 시 반환되는 응답 데이터 확인</figcaption>
+      </figure>
+    </section>
+
+    <section id="s5">
+      <h2>5. 화면 스케치</h2>
+      <div class="sk">
+        <figure>
+          <img src="sketch-board.jpg" alt="보드 화면 스케치">
+          <figcaption>보드 : 상단 헤더·메뉴와 검색/정렬/찜 툴바 아래 영화 카드 목록이 배치되는 화면</figcaption>
+        </figure>
+        <figure>
+          <img src="sketch-plusone.jpg" alt="플러스원 페이지 스케치">
+          <figcaption>플러스원 페이지 : 공영자전거 실시간 정보를 목록·카드 형태로 보여주는 화면</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="s6">
+      <h2>6. 퍼뜨릴 계획과 받고 싶은 페이지</h2>
+      <ul>
+        <li>누구에게 : 대학 동기·친구들과 프로젝트 PR을 주고받는 동료 학생들</li>
+        <li>왜 쓸모 : 영화 관람 전후 이동이나 근처 나들이에서 공영자전거 현황을 함께 볼 수 있음</li>
+        <li>받고 싶은 페이지 : 취향에 맞는 영화 추천이나 주변 맛집·문화·이동 정보를 모아볼 수 있는 페이지</li>
+      </ul>
+    </section>
+
+    <section id="s7">
+      <h2>7. 13~15주차 일정과 위험, 대안</h2>
+      <ul>
+        <li>일정 : 13주차 스타터 배치·키 설정·실시간 보드 및 박스오피스 포스터 매칭 / 14주차 플러스원 실데이터 연동·PR 교환 및 2차 점검 / 15주차 벨로그 정리, 개인 발표 및 최종 마감</li>
+        <li>공공데이터포털 키 반영 지연이나 필수 파라미터 차이 ⇒ 발급 직후 반영 대기 및 명세 기준 오퍼레이션·파라미터 확인 후 상태 문구(로딩·오류·빈 결과) 처리</li>
+        <li>협업(PR) 일정 변동이나 CORS·응답 형식 차이 ⇒ 콘솔 호출 테스트 및 대안 데이터 점검으로 마감 전 반영</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    const left = document.querySelectorAll(".todo").length;
+    if (left > 0) {
+      const box = document.querySelector("#todo-left");
+      box.textContent = "남은 TODO " + left + "곳 : 노란 점선 상자를 내 내용으로 바꾸세요";
+      box.style.display = "block";
+    }
+  </script>
+</body>
+</html>
